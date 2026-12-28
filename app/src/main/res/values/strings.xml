@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Reel Counter</string>
+    <string name="accessibility_label">Reel Counter</string>
+    <string name="accessibility_desc">Reel Counter watches Instagram to count the reels you swipe through and shows a floating counter on top of the app. It reads only scroll activity inside Instagram and never collects the content of what you view.</string>
 </resources>
