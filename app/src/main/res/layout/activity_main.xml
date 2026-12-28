@@ -236,30 +236,12 @@
                 android:paddingBottom="10dp" />
 
             <TextView
-                android:id="@+id/overlay_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Overlay permission: needed"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/grant_overlay"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/btn_primary"
-                android:textColor="@color/on_brand"
-                android:text="1. Grant overlay permission" />
-
-            <TextView
                 android:id="@+id/accessibility_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Accessibility service: off"
+                android:text="Accessibility service: off — required to count reels"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp"
-                android:paddingTop="14dp" />
+                android:textSize="13sp" />
 
             <Button
                 android:id="@+id/enable_accessibility"
@@ -268,7 +250,33 @@
                 android:layout_marginTop="6dp"
                 android:background="@drawable/btn_primary"
                 android:textColor="@color/on_brand"
-                android:text="2. Enable accessibility service" />
+                android:text="1. Enable counting (accessibility)" />
+
+            <TextView
+                android:id="@+id/overlay_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Floating bubble: optional"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:paddingTop="14dp" />
+
+            <Button
+                android:id="@+id/grant_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/btn_secondary"
+                android:textColor="@color/text_primary"
+                android:text="Optional: allow floating bubble" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="6dp"
+                android:text="If your phone blocks the bubble, that's fine — the live count still appears in your notifications."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -276,6 +284,28 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingTop="14dp">
+
+                <Switch
+                    android:id="@+id/show_bubble"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="12dp"
+                    android:text="Show floating bubble (needs overlay permission)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="10dp">
 
                 <Switch
                     android:id="@+id/reels_only"
@@ -291,6 +321,15 @@
                     android:textColor="@color/text_primary"
                     android:textSize="13sp" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/privacy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/btn_secondary"
+                android:textColor="@color/text_primary"
+                android:text="Privacy &amp; how it works" />
         </LinearLayout>
 
         <!-- Actions -->

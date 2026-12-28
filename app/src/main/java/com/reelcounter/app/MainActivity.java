@@ -1,13 +1,17 @@
 package com.reelcounter.app;
 
+import android.Manifest;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.animation.AnimatorInflater;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -34,6 +38,9 @@ public class MainActivity extends Activity {
     private static final int COLOR_OK = 0xFF2E7DF6;
     private static final int COLOR_WARN = 0xFFF5A623;
     private static final int COLOR_OVER = 0xFFE64A4A;
+
+    private static final String KEY_DISCLOSED = "disclosed_v1";
+    private static final int REQ_NOTIFICATIONS = 42;
 
     private SharedPreferences prefs;
 
@@ -99,11 +106,61 @@ public class MainActivity extends Activity {
         reelsOnly.setOnCheckedChangeListener((b, checked) ->
                 prefs.edit().putBoolean(ReelCounterService.KEY_REELS_ONLY, checked).apply());
 
+        Switch showBubble = findViewById(R.id.show_bubble);
+        showBubble.setChecked(prefs.getBoolean(ReelCounterService.KEY_SHOW_BUBBLE, true));
+        showBubble.setOnCheckedChangeListener((b, checked) -> {
+            prefs.edit().putBoolean(ReelCounterService.KEY_SHOW_BUBBLE, checked).apply();
+            if (checked && !Settings.canDrawOverlays(this)) {
+                requestOverlay();
+            }
+        });
+
+        findViewById(R.id.privacy).setOnClickListener(v -> showDisclosure(false));
+
         // Springy press feedback on every button.
         int[] buttons = {R.id.grant_overlay, R.id.enable_accessibility, R.id.open_instagram,
-                R.id.reset, R.id.goal_minus, R.id.goal_plus};
+                R.id.reset, R.id.goal_minus, R.id.goal_plus, R.id.privacy};
         for (int id : buttons) {
             applyPressAnimation(findViewById(id));
+        }
+
+        if (!prefs.getBoolean(KEY_DISCLOSED, false)) {
+            showDisclosure(true);
+        }
+    }
+
+    private void requestOverlay() {
+        startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName())));
+    }
+
+    /** Prominent disclosure of how the accessibility data is used (and that it stays local). */
+    private void showDisclosure(boolean firstRun) {
+        String msg = "Reel Counter uses Android's Accessibility service only to detect when you "
+                + "swipe a reel inside Instagram, so it can count them.\n\n"
+                + "• It never reads, stores, or sends the content of what you view.\n"
+                + "• It has NO internet permission — every count stays on this device.\n"
+                + "• The floating bubble is optional; the count also shows in a notification.\n\n"
+                + "You can turn the accessibility service off at any time in Settings.";
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle("How Reel Counter uses permissions")
+                .setMessage(msg);
+        if (firstRun) {
+            b.setPositiveButton("I understand",
+                    (d, w) -> prefs.edit().putBoolean(KEY_DISCLOSED, true).apply());
+            b.setCancelable(false);
+        } else {
+            b.setPositiveButton("OK", null);
+        }
+        b.show();
+    }
+
+    private void requestNotificationsIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    REQ_NOTIFICATIONS);
         }
     }
 
@@ -119,6 +176,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         prefs.registerOnSharedPreferenceChangeListener(prefListener);
+        requestNotificationsIfNeeded();
         lastToday = -1;
         renderStats();
         renderStatus();
@@ -179,15 +237,19 @@ public class MainActivity extends Activity {
     }
 
     private void renderStatus() {
-        boolean canOverlay = Settings.canDrawOverlays(this);
-        overlayStatus.setText(canOverlay ? "Overlay permission: granted ✓" : "Overlay permission: needed");
-        overlayButton.setEnabled(!canOverlay);
-        overlayButton.setAlpha(canOverlay ? 0.5f : 1f);
-
         boolean accOn = isAccessibilityEnabled();
-        accessibilityStatus.setText(accOn ? "Accessibility service: on ✓" : "Accessibility service: off");
+        accessibilityStatus.setText(accOn
+                ? "Accessibility service: on ✓ — counting is active"
+                : "Accessibility service: off — required to count reels");
         accessibilityButton.setEnabled(!accOn);
         accessibilityButton.setAlpha(accOn ? 0.5f : 1f);
+
+        boolean canOverlay = Settings.canDrawOverlays(this);
+        overlayStatus.setText(canOverlay
+                ? "Floating bubble: available ✓"
+                : "Floating bubble: blocked — the count shows in your notifications instead");
+        overlayButton.setEnabled(!canOverlay);
+        overlayButton.setAlpha(canOverlay ? 0.5f : 1f);
     }
 
     private boolean isAccessibilityEnabled() {

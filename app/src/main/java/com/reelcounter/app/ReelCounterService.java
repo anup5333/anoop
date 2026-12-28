@@ -1,11 +1,16 @@
 package com.reelcounter.app;
 
+import android.Manifest;
 import android.accessibilityservice.AccessibilityService;
 import android.animation.ValueAnimator;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
+import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
@@ -51,7 +56,11 @@ public class ReelCounterService extends AccessibilityService {
     public static final String KEY_SESSION = "session_count";
     public static final String KEY_GOAL = "daily_goal";
     public static final String KEY_REELS_ONLY = "reels_only";
+    public static final String KEY_SHOW_BUBBLE = "show_bubble";
     public static final int DEFAULT_GOAL = 100;
+
+    private static final String CHANNEL_ID = "reel_counter_live";
+    private static final int NOTIF_ID = 1001;
 
     private static final String INSTAGRAM_PKG = "com.instagram.android";
     private static final long DEBOUNCE_MS = 450L;
@@ -82,7 +91,13 @@ public class ReelCounterService extends AccessibilityService {
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             (sp, key) -> {
                 if (KEY_TODAY.equals(key) || KEY_WATCH_MS.equals(key) || KEY_GOAL.equals(key)) {
-                    renderOverlay(false);
+                    refreshUi(false);
+                } else if (KEY_SHOW_BUBBLE.equals(key)) {
+                    if (prefs.getBoolean(KEY_SHOW_BUBBLE, true)) {
+                        ensureOverlay();
+                    } else {
+                        removeOverlay();
+                    }
                 }
             };
 
@@ -95,7 +110,9 @@ public class ReelCounterService extends AccessibilityService {
         vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         prefs.edit().putInt(KEY_SESSION, 0).apply();
         rolloverIfNewDay();
+        createChannel();
         ensureOverlay();
+        updateNotification();
     }
 
     @Override
@@ -144,8 +161,13 @@ public class ReelCounterService extends AccessibilityService {
         }
         e.apply();
         lastReelAt = now;
-        renderOverlay(true);
+        refreshUi(true);
         tick();
+    }
+
+    private void refreshUi(boolean bump) {
+        renderOverlay(bump);
+        updateNotification();
     }
 
     private void rolloverIfNewDay() {
@@ -222,10 +244,13 @@ public class ReelCounterService extends AccessibilityService {
     // ---- Overlay -----------------------------------------------------------
 
     private void ensureOverlay() {
-        if (overlayView != null || windowManager == null) {
+        if (overlayView != null || windowManager == null || prefs == null) {
             return;
         }
-        if (!Settings.canDrawOverlays(this)) {
+        // The bubble is optional. If the user disabled it, or the OS won't grant
+        // the overlay permission, we skip it — the count still shows in the
+        // notification.
+        if (!prefs.getBoolean(KEY_SHOW_BUBBLE, true) || !Settings.canDrawOverlays(this)) {
             return;
         }
         overlayView = LayoutInflater.from(this).inflate(R.layout.overlay_counter, null);
@@ -329,6 +354,60 @@ public class ReelCounterService extends AccessibilityService {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    // ---- Notification (overlay-free live counter) --------------------------
+
+    private void createChannel() {
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm == null) {
+            return;
+        }
+        NotificationChannel ch = new NotificationChannel(
+                CHANNEL_ID, "Live reel count", NotificationManager.IMPORTANCE_LOW);
+        ch.setDescription("Shows today's reel count while you browse Instagram.");
+        ch.setShowBadge(false);
+        nm.createNotificationChannel(ch);
+    }
+
+    private void updateNotification() {
+        if (prefs == null) {
+            return;
+        }
+        // POST_NOTIFICATIONS is a runtime permission on Android 13+.
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm == null) {
+            return;
+        }
+        int today = prefs.getInt(KEY_TODAY, 0);
+        int goal = Math.max(1, prefs.getInt(KEY_GOAL, DEFAULT_GOAL));
+        long watch = prefs.getLong(KEY_WATCH_MS, 0);
+
+        Intent open = new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(
+                this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+        Notification n = new Notification.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_stat_reel)
+                .setContentTitle("Reels today: " + today + " / " + goal)
+                .setContentText(formatDuration(watch) + " watched · tap to open Reel Counter")
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setContentIntent(pi)
+                .build();
+        nm.notify(NOTIF_ID, n);
+    }
+
+    private void clearNotification() {
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm != null) {
+            nm.cancel(NOTIF_ID);
+        }
     }
 
     private void tick() {
@@ -452,7 +531,7 @@ public class ReelCounterService extends AccessibilityService {
                 .putLong(KEY_WATCH_MS, 0)
                 .apply();
         lastReelAt = 0;
-        renderOverlay(true);
+        refreshUi(true);
         buzz(40);
         Toast.makeText(this, "Today's reels reset", Toast.LENGTH_SHORT).show();
     }
@@ -487,5 +566,6 @@ public class ReelCounterService extends AccessibilityService {
             prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
         }
         removeOverlay();
+        clearNotification();
     }
 }

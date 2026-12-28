@@ -8,8 +8,15 @@ It works with two Android capabilities:
 
 - **Accessibility service** — watches Instagram (`com.instagram.android`) in the
   background and detects each reel swipe (a debounced vertical scroll).
-- **Overlay window** (`SYSTEM_ALERT_WINDOW` / `TYPE_APPLICATION_OVERLAY`) — the
-  floating bubble that shows the live count over Instagram.
+- **Notification** — the live count is shown in an ongoing notification (works
+  everywhere, no special permission beyond `POST_NOTIFICATIONS`).
+- **Overlay bubble (optional)** — if you grant "display over other apps", the
+  count also floats on top of Instagram. If your phone blocks that permission
+  (e.g. HyperOS/MIUI often does for sideloaded apps), the app still works via the
+  notification.
+
+**Safety:** Reel Counter has **no `INTERNET` permission** — data cannot leave
+your device. See [PRIVACY.md](PRIVACY.md).
 
 - Package: `com.reelcounter.app`
 - Language: Java, pure Android SDK (no AndroidX dependencies)
@@ -17,8 +24,8 @@ It works with two Android capabilities:
 
 ## Download & install
 
-Signed APK: [`dist/reel-counter-v1.2.apk`](dist/reel-counter-v1.2.apk)
-(SHA-256 `c834179761d9236c2c8b730e5454931438dd966f7d8f7545c389aa16bdb3892a`).
+Signed APK: [`dist/reel-counter-v1.3.apk`](dist/reel-counter-v1.3.apk)
+(SHA-256 `202733f0d71eee2e211d3c5bb145f70657838a2c6a03cd55dca774e43b53be6e`).
 
 Because the app uses an **Accessibility Service**, Google **Play Protect** shows
 an "App blocked / can request sensitive data" warning when you sideload it. That

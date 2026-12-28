@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Draw the floating counter on top of other apps (Instagram). -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <!-- Launch Instagram from the overlay on Android 11+. -->
+    <!-- Show the live count in a notification (primary) — a normal runtime permission. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- OPTIONAL: floating bubble on top of other apps. The app works without it
+         (the count falls back to the notification), so it is declared optional. -->
+    <uses-permission
+        android:name="android.permission.SYSTEM_ALERT_WINDOW"
+        android:required="false" />
+    <!-- NOTE: there is intentionally NO INTERNET permission — all data stays on device. -->
+
+    <!-- Launch Instagram from the app / notification on Android 11+. -->
     <queries>
         <package android:name="com.instagram.android" />
     </queries>
