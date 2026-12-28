@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Load signing credentials from keystore.properties (kept out of version control)
+// or from environment variables, so CI can sign without committing secrets.
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+def resolve = { String key, String env ->
+    keystoreProps.getProperty(key) ?: System.getenv(env)
+}
+
+android {
+    namespace 'com.reelcounter.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.reelcounter.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            def storePath = resolve("storeFile", "RC_STORE_FILE")
+            if (storePath != null) {
+                storeFile rootProject.file(storePath)
+                storePassword resolve("storePassword", "RC_STORE_PASSWORD")
+                keyAlias resolve("keyAlias", "RC_KEY_ALIAS")
+                keyPassword resolve("keyPassword", "RC_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
