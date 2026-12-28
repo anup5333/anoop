@@ -1,6 +1,7 @@
 package com.reelcounter.app;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
+import android.animation.AnimatorInflater;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -10,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.view.View;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.Button;
 import android.widget.ProgressBar;
@@ -96,6 +98,21 @@ public class MainActivity extends Activity {
         reelsOnly.setChecked(prefs.getBoolean(ReelCounterService.KEY_REELS_ONLY, true));
         reelsOnly.setOnCheckedChangeListener((b, checked) ->
                 prefs.edit().putBoolean(ReelCounterService.KEY_REELS_ONLY, checked).apply());
+
+        // Springy press feedback on every button.
+        int[] buttons = {R.id.grant_overlay, R.id.enable_accessibility, R.id.open_instagram,
+                R.id.reset, R.id.goal_minus, R.id.goal_plus};
+        for (int id : buttons) {
+            applyPressAnimation(findViewById(id));
+        }
+    }
+
+    private void applyPressAnimation(View v) {
+        if (v != null) {
+            // A fresh instance per view — a StateListAnimator cannot be shared.
+            v.setStateListAnimator(
+                    AnimatorInflater.loadStateListAnimator(this, R.animator.press_scale));
+        }
     }
 
     @Override

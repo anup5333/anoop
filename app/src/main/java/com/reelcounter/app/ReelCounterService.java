@@ -363,6 +363,7 @@ public class ReelCounterService extends AccessibilityService {
                     startRawY = e.getRawY();
                     moved = false;
                     longConsumed = false;
+                    overlayView.animate().scaleX(0.92f).scaleY(0.92f).setDuration(90).start();
                     longPress = () -> {
                         if (!moved) {
                             longConsumed = true;
@@ -390,6 +391,7 @@ public class ReelCounterService extends AccessibilityService {
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
                     handler.removeCallbacks(longPress);
+                    overlayView.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
                     if (longConsumed) {
                         return true;
                     }
