@@ -15,6 +15,21 @@ It works with two Android capabilities:
 - Language: Java, pure Android SDK (no AndroidX dependencies)
 - `minSdk` 26 (Android 8.0) · `targetSdk` / `compileSdk` 34 (Android 14)
 
+## Download & install
+
+Signed APK: [`dist/reel-counter-v1.2.apk`](dist/reel-counter-v1.2.apk)
+(SHA-256 `c834179761d9236c2c8b730e5454931438dd966f7d8f7545c389aa16bdb3892a`).
+
+Because the app uses an **Accessibility Service**, Google **Play Protect** shows
+an "App blocked / can request sensitive data" warning when you sideload it. That
+is expected for *any* accessibility app installed outside the Play Store — it
+flags the capability, not actual malware. To install:
+
+1. Play Store → profile → **Play Protect** → settings (gear) → turn **off**
+   "Scan apps with Play Protect".
+2. Install the APK (or choose **More details → Install anyway** if offered).
+3. Turn Play Protect scanning back **on** afterwards.
+
 ## Features
 
 - **Live reel counting** while you swipe Instagram Reels.
