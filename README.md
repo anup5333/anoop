@@ -1,19 +1,36 @@
 # Reel Counter
 
-An Android app that **counts the Reels you swipe through on Instagram** and shows
-the running total in a **floating counter that hovers on top of Instagram**.
+An Android app that **counts the Reels you swipe through on Instagram** and
+floats a live, color-coded counter on top of the app — a lightweight
+digital-wellbeing tracker for short-form video.
 
 It works with two Android capabilities:
 
 - **Accessibility service** — watches Instagram (`com.instagram.android`) in the
   background and detects each reel swipe (a debounced vertical scroll).
 - **Overlay window** (`SYSTEM_ALERT_WINDOW` / `TYPE_APPLICATION_OVERLAY`) — the
-  draggable bubble that floats the live count over Instagram. Tap it to open
-  Instagram.
+  floating bubble that shows the live count over Instagram.
 
 - Package: `com.reelcounter.app`
 - Language: Java, pure Android SDK (no AndroidX dependencies)
 - `minSdk` 26 (Android 8.0) · `targetSdk` / `compileSdk` 34 (Android 14)
+
+## Features
+
+- **Live reel counting** while you swipe Instagram Reels.
+- **Floating bubble** with today's count + approximate watch time. It is
+  **color-coded** against your daily goal: blue → amber (50%) → red (passed).
+- **Fun bubble gestures:**
+  - **Tap** → open Instagram
+  - **Double-tap** → reset today's count
+  - **Long-press** → minimise to a dot / restore
+  - **Drag** → move; **magnet-snaps to the nearest screen edge** on release
+- **Haptics + animations** — a short buzz and a count "bump" on every reel.
+- **Stats:** today, all-time total, session, and approximate time spent, with an
+  automatic **daily rollover** at midnight.
+- **Adjustable daily goal** with a progress bar.
+- **Adaptive launcher icon** (film-reel + play on a gradient).
+- **Private by design:** all counts stay on the device; nothing is uploaded.
 
 ## How it works
 

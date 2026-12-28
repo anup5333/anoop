@@ -8,8 +8,8 @@
     android:background="@drawable/overlay_bg"
     android:paddingLeft="16dp"
     android:paddingRight="16dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
     <TextView
         android:id="@+id/overlay_label"
@@ -17,8 +17,8 @@
         android:layout_height="wrap_content"
         android:text="REELS"
         android:textColor="#B3FFFFFF"
-        android:textSize="10sp"
-        android:letterSpacing="0.15" />
+        android:textSize="9sp"
+        android:letterSpacing="0.2" />
 
     <TextView
         android:id="@+id/overlay_count"
@@ -26,7 +26,16 @@
         android:layout_height="wrap_content"
         android:text="0"
         android:textColor="#FFFFFFFF"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:includeFontPadding="false" />
+
+    <TextView
+        android:id="@+id/overlay_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0m"
+        android:textColor="#CCFFFFFF"
+        android:textSize="10sp" />
 
 </LinearLayout>

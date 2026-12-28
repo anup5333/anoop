@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Reel ring (outer circle minus inner circle via even-odd) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M24,54 A30,30 0 1 0 84,54 A30,30 0 1 0 24,54 Z M33,54 A21,21 0 1 0 75,54 A21,21 0 1 0 33,54 Z" />
+    <!-- Play triangle in the hub -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M48,43 L68,54 L48,65 Z" />
+    <!-- Sprocket holes around the reel -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,20 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,88 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M20,54 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M88,54 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 Z" />
+</vector>
