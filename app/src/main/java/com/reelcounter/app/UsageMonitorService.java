@@ -55,6 +55,14 @@ public class UsageMonitorService extends Service {
     public static final String KEY_MONITORING = "monitoring";
     public static final int DEFAULT_GOAL_MIN = 60;
 
+    // Reel-count keys (written by ReelCounterService accessibility service).
+    public static final String KEY_REELS_TODAY = "today_count";
+    public static final String KEY_REELS_TOTAL = "count";
+    public static final String KEY_REELS_DATE = "today_date";
+    public static final String KEY_GOAL = "daily_goal";      // reels/day
+    public static final String KEY_REELS_ONLY = "reels_only";
+    public static final int DEFAULT_GOAL = 100;
+
     public static final String INSTAGRAM_PKG = "com.instagram.android";
     public static final String ACTION_STOP = "com.reelcounter.app.STOP";
 
@@ -99,6 +107,17 @@ public class UsageMonitorService extends Service {
         return mode == AppOpsManager.MODE_ALLOWED;
     }
 
+    private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
+            (sp, key) -> {
+                // React instantly when the accessibility service increments reels,
+                // or when the goal / bubble toggle changes.
+                if (KEY_REELS_TODAY.equals(key) || KEY_GOAL.equals(key)
+                        || KEY_SHOW_BUBBLE.equals(key)) {
+                    boolean bump = KEY_REELS_TODAY.equals(key);
+                    refresh(bump);
+                }
+            };
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -107,6 +126,15 @@ public class UsageMonitorService extends Service {
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
         vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         createChannel();
+        prefs.registerOnSharedPreferenceChangeListener(prefListener);
+    }
+
+    /** Re-render overlay + notification from the latest stored stats. */
+    private void refresh(boolean bump) {
+        long todayMs = prefs.getLong(KEY_TODAY_MS, 0);
+        int opens = prefs.getInt(KEY_OPENS, 0);
+        updateNotification(todayMs, opens);
+        updateOverlay(todayMs, opens, bump);
     }
 
     @Override
@@ -185,7 +213,7 @@ public class UsageMonitorService extends Service {
                 .apply();
 
         updateNotification(todayMs, opens);
-        updateOverlay(todayMs, opens);
+        updateOverlay(todayMs, opens, false);
     }
 
     private long weekForegroundMs(long now) {
@@ -236,7 +264,8 @@ public class UsageMonitorService extends Service {
     }
 
     private Notification notificationFor(long todayMs, int opens) {
-        int goal = Math.max(1, prefs.getInt(KEY_GOAL_MIN, DEFAULT_GOAL_MIN));
+        int reels = prefs.getInt(KEY_REELS_TODAY, 0);
+        int goal = Math.max(1, prefs.getInt(KEY_GOAL, DEFAULT_GOAL));
         PendingIntent open = PendingIntent.getActivity(this, 0,
                 new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -246,8 +275,8 @@ public class UsageMonitorService extends Service {
 
         return new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_reel)
-                .setContentTitle("Instagram today: " + minutes(todayMs) + "m / " + goal + "m")
-                .setContentText(opens + " opens · tap to open Reel Counter")
+                .setContentTitle("Reels today: " + reels + " / " + goal)
+                .setContentText(minutes(todayMs) + "m on Instagram · " + opens + " opens")
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setContentIntent(open)
@@ -261,9 +290,13 @@ public class UsageMonitorService extends Service {
 
     // ---- Overlay -----------------------------------------------------------
 
-    private void updateOverlay(long todayMs, int opens) {
+    private void updateOverlay(long todayMs, int opens, boolean bump) {
+        // Show the bubble whenever reels have been counted today, or while
+        // Instagram is in the foreground.
+        int reels = prefs.getInt(KEY_REELS_TODAY, 0);
         boolean wantBubble = prefs.getBoolean(KEY_SHOW_BUBBLE, true)
-                && Settings.canDrawOverlays(this) && igForeground;
+                && Settings.canDrawOverlays(this)
+                && (igForeground || reels > 0);
         if (!wantBubble) {
             if (overlayView != null) {
                 overlayView.setVisibility(View.GONE);
@@ -274,13 +307,20 @@ public class UsageMonitorService extends Service {
         if (overlayView == null) {
             return;
         }
-        int goal = Math.max(1, prefs.getInt(KEY_GOAL_MIN, DEFAULT_GOAL_MIN));
+        int goal = Math.max(1, prefs.getInt(KEY_GOAL, DEFAULT_GOAL));
         int min = minutes(todayMs);
         overlayView.setVisibility(View.VISIBLE);
         overlayView.post(() -> {
-            overlayCount.setText(String.valueOf(min));
-            overlayTime.setText(opens + " opens");
-            applyBubbleColor(min, goal);
+            overlayCount.setText(String.valueOf(reels));
+            overlayTime.setText(min + "m · " + opens + " opens");
+            applyBubbleColor(reels, goal);
+            if (bump) {
+                overlayCount.animate().cancel();
+                overlayCount.setScaleX(1.4f);
+                overlayCount.setScaleY(1.4f);
+                overlayCount.animate().scaleX(1f).scaleY(1f).setDuration(220).start();
+                buzz(14);
+            }
         });
     }
 
@@ -292,7 +332,7 @@ public class UsageMonitorService extends Service {
         overlayLabel = overlayView.findViewById(R.id.overlay_label);
         overlayCount = overlayView.findViewById(R.id.overlay_count);
         overlayTime = overlayView.findViewById(R.id.overlay_time);
-        overlayLabel.setText("IG MIN");
+        overlayLabel.setText("REELS");
 
         overlayParams = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -452,6 +492,9 @@ public class UsageMonitorService extends Service {
     @Override
     public void onDestroy() {
         handler.removeCallbacks(poller);
+        if (prefs != null) {
+            prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
+        }
         removeOverlay();
         super.onDestroy();
     }

@@ -1,328 +1,278 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
-    android:fillViewport="true">
+    android:background="@color/bg">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <!-- Gradient header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/header_gradient"
-            android:paddingLeft="24dp"
-            android:paddingRight="24dp"
-            android:paddingTop="32dp"
-            android:paddingBottom="28dp">
+            android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/app_name"
-                android:textColor="@color/on_brand"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Instagram time today"
-                android:textColor="@color/on_brand_dim"
-                android:textSize="13sp"
-                android:paddingTop="18dp" />
-
-            <TextView
-                android:id="@+id/today_big"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0m"
-                android:textColor="@color/on_brand"
-                android:textSize="68sp"
-                android:textStyle="bold"
-                android:includeFontPadding="false" />
-
-            <ProgressBar
-                android:id="@+id/goal_progress"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="8dp"
-                android:max="100"
-                android:progress="0" />
-
-            <TextView
-                android:id="@+id/goal_progress_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0 / 60m goal"
-                android:textColor="@color/on_brand_dim"
-                android:textSize="12sp"
-                android:paddingTop="6dp" />
-        </LinearLayout>
-
-        <!-- Stat cards -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            android:paddingLeft="16dp"
-            android:paddingRight="16dp"
-            android:paddingTop="16dp">
-
+            <!-- Gradient header -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="6dp"
                 android:orientation="vertical"
-                android:background="@drawable/card_bg"
-                android:padding="16dp">
+                android:background="@drawable/header_gradient"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
+                android:paddingTop="32dp"
+                android:paddingBottom="28dp">
 
                 <TextView
-                    android:id="@+id/stat_opens"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/on_brand"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Reels swiped today"
+                    android:textColor="@color/on_brand_dim"
+                    android:textSize="13sp"
+                    android:paddingTop="18dp" />
+
+                <TextView
+                    android:id="@+id/today_big"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textColor="@color/text_primary"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/on_brand"
+                    android:textSize="76sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+                <ProgressBar
+                    android:id="@+id/goal_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100"
+                    android:progress="0" />
 
                 <TextView
+                    android:id="@+id/goal_progress_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Opens today"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:text="0 / 100 goal"
+                    android:textColor="@color/on_brand_dim"
+                    android:textSize="12sp"
+                    android:paddingTop="6dp" />
             </LinearLayout>
 
+            <!-- Stat cards -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="6dp"
-                android:orientation="vertical"
-                android:background="@drawable/card_bg"
-                android:padding="16dp">
+                android:orientation="horizontal"
+                android:weightSum="3"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="16dp">
 
-                <TextView
-                    android:id="@+id/stat_week"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="0m"
-                    android:textColor="@color/text_primary"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="14dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                    <TextView android:id="@+id/stat_time"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0m" android:textColor="@color/text_primary"
+                        android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Time today" android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="This week"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="14dp">
+
+                    <TextView android:id="@+id/stat_opens"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="@color/text_primary"
+                        android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Opens today" android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="14dp">
+
+                    <TextView android:id="@+id/stat_week"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0m" android:textColor="@color/text_primary"
+                        android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="IG this week" android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
 
-        <!-- Daily goal -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/card_bg"
-            android:layout_marginLeft="22dp"
-            android:layout_marginRight="22dp"
-            android:layout_marginTop="10dp"
-            android:padding="14dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Daily time goal"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="minutes · bubble turns amber at 50%, red when passed"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/goal_minus"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:text="−"
-                android:textSize="20sp" />
-
-            <TextView
-                android:id="@+id/goal_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minWidth="48dp"
-                android:gravity="center"
-                android:text="60"
-                android:textColor="@color/text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/goal_plus"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:text="+"
-                android:textSize="20sp" />
-        </LinearLayout>
-
-        <!-- Setup -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:layout_marginLeft="22dp"
-            android:layout_marginRight="22dp"
-            android:layout_marginTop="10dp"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Setup"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:paddingBottom="10dp" />
-
-            <TextView
-                android:id="@+id/usage_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Usage access: needed"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/grant_usage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/btn_primary"
-                android:textColor="@color/on_brand"
-                android:text="1. Grant Usage access" />
-
-            <TextView
-                android:id="@+id/monitor_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Monitoring: off"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp"
-                android:paddingTop="14dp" />
-
-            <Button
-                android:id="@+id/toggle_monitor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/btn_primary"
-                android:textColor="@color/on_brand"
-                android:text="2. Start monitoring" />
-
-            <TextView
-                android:id="@+id/overlay_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Floating bubble: optional"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp"
-                android:paddingTop="14dp" />
-
-            <Button
-                android:id="@+id/grant_overlay"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/btn_secondary"
-                android:textColor="@color/text_primary"
-                android:text="Optional: allow floating bubble" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="6dp"
-                android:text="If your phone blocks the bubble, the live time still shows in your notifications."
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-
+            <!-- Daily goal -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingTop="14dp">
+                android:background="@drawable/card_bg"
+                android:layout_marginLeft="22dp"
+                android:layout_marginRight="22dp"
+                android:layout_marginTop="10dp"
+                android:padding="14dp">
 
-                <Switch
-                    android:id="@+id/show_bubble"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true" />
+                <LinearLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Daily reel goal" android:textColor="@color/text_primary"
+                        android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="bubble turns amber at 50%, red when passed"
+                        android:textColor="@color/text_secondary" android:textSize="12sp" />
+                </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="12dp"
-                    android:text="Show floating bubble over Instagram"
-                    android:textColor="@color/text_primary"
-                    android:textSize="13sp" />
+                <Button android:id="@+id/goal_minus"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:text="−" android:textSize="20sp" />
+                <TextView android:id="@+id/goal_value"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:minWidth="48dp" android:gravity="center" android:text="100"
+                    android:textColor="@color/text_primary" android:textSize="20sp"
+                    android:textStyle="bold" />
+                <Button android:id="@+id/goal_plus"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:text="+" android:textSize="20sp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/privacy"
+            <!-- Setup -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/btn_secondary"
-                android:textColor="@color/text_primary"
-                android:text="Privacy &amp; how it works" />
+                android:orientation="vertical"
+                android:background="@drawable/card_bg"
+                android:layout_marginLeft="22dp"
+                android:layout_marginRight="22dp"
+                android:layout_marginTop="10dp"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Setup" android:textColor="@color/text_primary"
+                    android:textSize="16sp" android:textStyle="bold" android:paddingBottom="10dp" />
+
+                <TextView android:id="@+id/accessibility_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Reel counting: off" android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+                <Button android:id="@+id/enable_accessibility"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:background="@drawable/btn_primary"
+                    android:textColor="@color/on_brand" android:text="1. Enable reel counting" />
+
+                <TextView android:id="@+id/usage_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Usage access: needed (for time)" android:textColor="@color/text_secondary"
+                    android:textSize="13sp" android:paddingTop="14dp" />
+                <Button android:id="@+id/grant_usage"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:background="@drawable/btn_primary"
+                    android:textColor="@color/on_brand" android:text="2. Grant Usage access (time)" />
+
+                <TextView android:id="@+id/monitor_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Live counter: off" android:textColor="@color/text_secondary"
+                    android:textSize="13sp" android:paddingTop="14dp" />
+                <Button android:id="@+id/toggle_monitor"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:background="@drawable/btn_primary"
+                    android:textColor="@color/on_brand" android:text="3. Start live counter" />
+
+                <TextView android:id="@+id/overlay_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Floating bubble: optional" android:textColor="@color/text_secondary"
+                    android:textSize="13sp" android:paddingTop="14dp" />
+                <Button android:id="@+id/grant_overlay"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text_primary" android:text="Optional: allow floating bubble" />
+
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="14dp">
+                    <Switch android:id="@+id/show_bubble"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:checked="true" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingStart="12dp" android:text="Show floating bubble over Instagram"
+                        android:textColor="@color/text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="10dp">
+                    <Switch android:id="@+id/reels_only"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:checked="true" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingStart="12dp" android:text="Only count inside the Reels player"
+                        android:textColor="@color/text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+                <Button android:id="@+id/privacy"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text_primary" android:text="Privacy &amp; how it works" />
+            </LinearLayout>
+
+            <Button android:id="@+id/open_instagram"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginLeft="22dp" android:layout_marginRight="22dp"
+                android:layout_marginTop="16dp" android:background="@drawable/btn_primary"
+                android:textColor="@color/on_brand" android:text="Open Instagram" />
+
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginLeft="24dp" android:layout_marginRight="24dp"
+                android:layout_marginTop="16dp" android:layout_marginBottom="24dp"
+                android:text="Reels are counted via the accessibility service; Instagram time/opens come from Usage Access. No internet — data stays on device. Tap the big number for a power-up!"
+                android:textColor="@color/text_secondary" android:textSize="12sp" />
+
         </LinearLayout>
+    </ScrollView>
 
-        <Button
-            android:id="@+id/open_instagram"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="22dp"
-            android:layout_marginRight="22dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/btn_primary"
-            android:textColor="@color/on_brand"
-            android:text="Open Instagram" />
+    <com.reelcounter.app.AnimeBurstView
+        android:id="@+id/burst"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="24dp"
-            android:layout_marginRight="24dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="24dp"
-            android:text="Measures your Instagram time with Android's Usage Access API — no accessibility, no screen reading, no internet. Bubble: tap opens Instagram · long-press minimises · drag snaps to an edge."
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
-
-    </LinearLayout>
-</ScrollView>
+</FrameLayout>

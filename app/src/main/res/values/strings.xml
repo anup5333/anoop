@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Reel Counter</string>
+    <string name="accessibility_label">Reel Counter</string>
+    <string name="accessibility_desc">Reel Counter watches Instagram only to count the reels you swipe through. It never reads, stores, or sends the content of what you view, and has no internet access.</string>
 </resources>
