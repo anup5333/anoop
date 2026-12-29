@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Live count shown in an ongoing notification. -->
+    <!-- Only permission used: the ongoing count notification (normal runtime grant). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Official digital-wellbeing API for Instagram time/opens. Granted in Settings > Usage access. -->
-    <uses-permission
-        android:name="android.permission.PACKAGE_USAGE_STATS"
-        tools:ignore="ProtectedPermissions" />
-
-    <!-- OPTIONAL floating bubble. The app also works via the notification. -->
-    <uses-permission
-        android:name="android.permission.SYSTEM_ALERT_WINDOW"
-        android:required="false" />
-
-    <!-- NOTE: intentionally NO INTERNET permission. -->
+    <!-- NO internet, NO accessibility, NO usage access, NO overlay — nothing restricted. -->
 
     <queries>
         <package android:name="com.instagram.android" />
@@ -37,20 +26,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Counts reel swipes, shows the notification + bubble, reads usage time.
-             Fully self-contained; no foreground service is started. -->
-        <service
-            android:name=".ReelCounterService"
-            android:exported="true"
-            android:label="@string/accessibility_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
+        <!-- Handles the notification's +1 / Reset actions. -->
+        <receiver
+            android:name=".CountReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>
