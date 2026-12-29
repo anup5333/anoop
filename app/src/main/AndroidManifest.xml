@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Show the live count in a notification (primary) — a normal runtime permission. -->
+    <!-- Live count in a notification (normal runtime permission). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- OPTIONAL: floating bubble on top of other apps. The app works without it
-         (the count falls back to the notification), so it is declared optional. -->
+
+    <!-- Foreground service that polls usage while monitoring is on. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Official digital-wellbeing API. Granted by the user in Settings > Usage access. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- OPTIONAL floating bubble. Play-allowed; the app also works via notification. -->
     <uses-permission
         android:name="android.permission.SYSTEM_ALERT_WINDOW"
         android:required="false" />
-    <!-- NOTE: there is intentionally NO INTERNET permission — all data stays on device. -->
 
-    <!-- Launch Instagram from the app / notification on Android 11+. -->
+    <!-- NOTE: intentionally NO INTERNET permission and NO accessibility service. -->
+
     <queries>
         <package android:name="com.instagram.android" />
     </queries>
@@ -31,18 +41,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Observes Instagram to count reel swipes and hosts the overlay bubble. -->
+        <!-- Reads your own Instagram usage via UsageStatsManager and shows it live. -->
         <service
-            android:name=".ReelCounterService"
-            android:exported="true"
-            android:label="@string/accessibility_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
+            android:name=".UsageMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Tracks the user's own Instagram usage time for personal digital wellbeing" />
         </service>
     </application>
 
