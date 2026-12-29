@@ -140,6 +140,7 @@ public class MainActivity extends Activity {
         // can't rename it out of reach. Swap the file to use your own art.
         try {
             burst.setHero(BitmapFactory.decodeResource(getResources(), R.drawable.hero_pop));
+            burst.setBoom(BitmapFactory.decodeResource(getResources(), R.drawable.boom_pop));
         } catch (Exception ignored) {
         }
     }

@@ -1,8 +1,9 @@
 # Third-party assets & attribution
 
-## Hero burst artwork
-- **Asset:** `app/src/main/res/drawable/hero_pop.png` (the "superhero" glyph that
-  pops with the burst effect).
+## Hero + impact burst artwork
+- **Assets:**
+  - `app/src/main/res/drawable/hero_pop.png` — the "superhero" glyph (pops on top).
+  - `app/src/main/res/drawable/boom_pop.png` — the "collision" impact star (backdrop).
 - **Source:** [OpenMoji](https://openmoji.org) — the open-source emoji and icon
   project of HfG Schwäbisch Gmünd.
 - **Licence:** Creative Commons Attribution-ShareAlike 4.0 International

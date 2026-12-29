@@ -32,7 +32,8 @@ public class AnimeBurstView extends View {
     private final Path star = new Path();
     private final Random rnd = new Random();
 
-    private android.graphics.Bitmap hero;   // optional licensed character art
+    private android.graphics.Bitmap hero;   // character art, drawn on top
+    private android.graphics.Bitmap boom;   // impact star, drawn behind the hero
     private float cx, cy;
     private float progress = -1f;      // -1 == idle
     private int color = 0xFFFFD60A;
@@ -55,9 +56,14 @@ public class AnimeBurstView extends View {
         setFocusable(false);
     }
 
-    /** Optional: a licensed character image that pops with the burst. */
+    /** Optional: a character image that pops on top of the burst. */
     public void setHero(android.graphics.Bitmap bmp) {
         this.hero = bmp;
+    }
+
+    /** Optional: an impact-star image drawn as a backdrop behind the hero. */
+    public void setBoom(android.graphics.Bitmap bmp) {
+        this.boom = bmp;
     }
 
     /** Fire a burst centred at (x, y) in this view's coordinates. */
@@ -91,6 +97,20 @@ public class AnimeBurstView extends View {
         float p = progress;
         int alpha = (int) (255 * (1f - p));
         float maxR = Math.min(getWidth(), getHeight()) * 0.42f;
+
+        // Impact-star backdrop (behind everything), spins and scales up
+        if (boom != null) {
+            float s = 0.35f + 0.95f * p;
+            float half = maxR * 1.9f * s / 2f;
+            canvas.save();
+            canvas.rotate(p * 22f, cx, cy);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setAlpha((int) (255 * (1f - p) * 0.95f));
+            canvas.drawBitmap(boom, null,
+                    new android.graphics.RectF(cx - half, cy - half, cx + half, cy + half), paint);
+            paint.setAlpha(255);
+            canvas.restore();
+        }
 
         // Shockwave ring
         paint.setStyle(Paint.Style.STROKE);

@@ -39,7 +39,7 @@ original accessibility edition remains available at tag **`v1.3`**.
 
 ## Download & install
 
-Signed APK: [`dist/reel-counter-v2.2.apk`](dist/reel-counter-v2.2.apk).
+Signed APK: [`dist/reel-counter-v2.3.apk`](dist/reel-counter-v2.3.apk).
 
 1. Install the APK.
 2. Open Reel Counter → **Grant Usage access** (Settings → Usage access → enable
