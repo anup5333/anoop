@@ -2,24 +2,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Live count in a notification (normal runtime permission). -->
+    <!-- Live count shown in an ongoing notification. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Foreground service that polls usage while monitoring is on. -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-
-    <!-- Official digital-wellbeing API. Granted by the user in Settings > Usage access. -->
+    <!-- Official digital-wellbeing API for Instagram time/opens. Granted in Settings > Usage access. -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
-    <!-- OPTIONAL floating bubble. Play-allowed; the app also works via notification. -->
+    <!-- OPTIONAL floating bubble. The app also works via the notification. -->
     <uses-permission
         android:name="android.permission.SYSTEM_ALERT_WINDOW"
         android:required="false" />
 
-    <!-- NOTE: intentionally NO INTERNET permission and NO accessibility service. -->
+    <!-- NOTE: intentionally NO INTERNET permission. -->
 
     <queries>
         <package android:name="com.instagram.android" />
@@ -41,17 +37,8 @@
             </intent-filter>
         </activity>
 
-        <!-- Reads your own Instagram usage via UsageStatsManager and shows it live. -->
-        <service
-            android:name=".UsageMonitorService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Tracks the user's own Instagram usage time for personal digital wellbeing" />
-        </service>
-
-        <!-- Counts individual reel swipes inside Instagram (needs accessibility). -->
+        <!-- Counts reel swipes, shows the notification + bubble, reads usage time.
+             Fully self-contained; no foreground service is started. -->
         <service
             android:name=".ReelCounterService"
             android:exported="true"

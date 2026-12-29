@@ -194,6 +194,11 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:background="@drawable/btn_primary"
                     android:textColor="@color/on_brand" android:text="1. Enable reel counting" />
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingTop="6dp"
+                    android:text="Counting starts automatically once this is on — just scroll Instagram."
+                    android:textColor="@color/text_secondary" android:textSize="12sp" />
 
                 <TextView android:id="@+id/usage_status"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -203,15 +208,6 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:background="@drawable/btn_primary"
                     android:textColor="@color/on_brand" android:text="2. Grant Usage access (time)" />
-
-                <TextView android:id="@+id/monitor_status"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Live counter: off" android:textColor="@color/text_secondary"
-                    android:textSize="13sp" android:paddingTop="14dp" />
-                <Button android:id="@+id/toggle_monitor"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp" android:background="@drawable/btn_primary"
-                    android:textColor="@color/on_brand" android:text="3. Start live counter" />
 
                 <TextView android:id="@+id/overlay_status"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
