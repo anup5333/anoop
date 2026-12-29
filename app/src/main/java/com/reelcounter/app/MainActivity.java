@@ -135,11 +135,12 @@ public class MainActivity extends Activity {
     }
 
     private void loadOptionalHero() {
-        // If the user drops a licensed image at res/drawable/hero_pop(.png),
-        // use it in the burst. Absent by default — no build dependency.
-        int id = getResources().getIdentifier("hero_pop", "drawable", getPackageName());
-        if (id != 0) {
-            burst.setHero(BitmapFactory.decodeResource(getResources(), id));
+        // Hero art shown on each burst. Bundled asset is the OpenMoji "superhero"
+        // (CC BY-SA 4.0). Referenced directly so release resource-optimization
+        // can't rename it out of reach. Swap the file to use your own art.
+        try {
+            burst.setHero(BitmapFactory.decodeResource(getResources(), R.drawable.hero_pop));
+        } catch (Exception ignored) {
         }
     }
 
@@ -273,7 +274,8 @@ public class MainActivity extends Activity {
                 + "to detect swipes. It never reads or sends what you view.\n"
                 + "• TIME & OPENS — from Android's Usage Access API.\n\n"
                 + "No internet permission: everything stays on this device. The accessibility "
-                + "part is why your phone shows an extra warning — you can turn it off anytime.";
+                + "part is why your phone shows an extra warning — you can turn it off anytime.\n\n"
+                + "Hero art: OpenMoji (openmoji.org), CC BY-SA 4.0.";
         AlertDialog.Builder b = new AlertDialog.Builder(this)
                 .setTitle("How Reel Counter works")
                 .setMessage(msg);

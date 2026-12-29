@@ -39,7 +39,7 @@ original accessibility edition remains available at tag **`v1.3`**.
 
 ## Download & install
 
-Signed APK: [`dist/reel-counter-v2.1.apk`](dist/reel-counter-v2.1.apk).
+Signed APK: [`dist/reel-counter-v2.2.apk`](dist/reel-counter-v2.2.apk).
 
 1. Install the APK.
 2. Open Reel Counter → **Grant Usage access** (Settings → Usage access → enable
@@ -50,6 +50,12 @@ Signed APK: [`dist/reel-counter-v2.1.apk`](dist/reel-counter-v2.1.apk).
 
 Because v2.0 uses only Usage Access + notifications (no accessibility), it does
 not trigger the Play Protect "sensitive data" block.
+
+## Credits
+
+Hero burst artwork is the "superhero" glyph from **[OpenMoji](https://openmoji.org)**,
+the open-source emoji project, licensed **CC BY-SA 4.0**. See [NOTICE.md](NOTICE.md).
+All other graphics are original to this project.
 
 ## Build
 
